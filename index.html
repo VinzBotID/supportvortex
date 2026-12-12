@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Vortex Verse</title>
+    <style>
+        :root {
+            --bg-color: #f2f0ea;
+            --text-color: #1a1a1a;
+            --border-color: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin-top: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            background: var(--text-color);
+            color: var(--bg-color);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle span {
+            font-size: 12px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .nominal-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-nominal {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-nominal.active, .btn-nominal:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* Style untuk Input Nominal Lainnya */
+        .input-lainnya-wrapper {
+            display: none;
+            margin-bottom: 25px;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-lainnya-wrapper.active {
+            display: flex;
+        }
+
+        .input-lainnya-wrapper label {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .input-lainnya {
+            flex: 1;
+            background: transparent;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-family: inherit;
+            color: var(--text-color);
+        }
+
+        .input-lainnya:focus {
+            outline: none;
+            background: var(--white);
+        }
+
+        .qris-section {
+            display: none;
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .qris-section.active {
+            display: block;
+        }
+
+        .qris-section p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .qris-section img {
+            width: 250px;
+            height: auto;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .form-group label span {
+            font-size: 12px;
+            color: #666;
+            font-weight: normal;
+            margin-left: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            color: var(--text-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            background: var(--white);
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--text-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">♡</div>
+            <h1>Support Vortex</h1>
+        </div>
+
+        <div class="subtitle">Support Kami Agar Makin Semangat Upload. <br><span>BOLEH DILEWATI</span></div>
+
+        <div class="nominal-group">
+            <button type="button" class="btn-nominal" onclick="pilihNominal(this, '5.000')">5rb</button>
+            <button type="button" class="btn-nominal" onclick="pilihNominal(this, '10.000')">10rb</button>
+            <button type="button" class="btn-nominal" onclick="pilihNominal(this, '20.000')">20rb</button>
+            <button type="button" class="btn-nominal" onclick="pilihNominal(this, '50.000')">50rb</button>
+            <button type="button" class="btn-nominal" onclick="pilihNominal(this, 'Lainnya')">Lainnya</button>
+        </div>
+
+        <!-- Input Nominal Lainnya (Tersembunyi awalnya) -->
+        <div class="input-lainnya-wrapper" id="wrapperLainnya">
+            <label for="nominalLain">Rp</label>
+            <input type="number" id="nominalLain" class="input-lainnya" placeholder="Contoh : 2.000" oninput="updateNominalLain()">
+        </div>
+
+        <div class="qris-section" id="qrisArea">
+            <p>Silakan scan atau download QRIS di bawah ini:</p>
+            <img src="https://clooud.my.id/uploder/uploads/SbbsCX.jpg" alt="QRIS Code" id="imgQris">
+            <br>
+            <!-- Menggunakan button dengan onclick agar didownload via JS -->
+            <button type="button" onclick="downloadQRIS()" class="btn-download">⬇ Download QRIS</button>
+        </div>
+
+        <form action="https://formspree.io/f/mbgygqlj" method="POST">
+            
+            <input type="hidden" name="Nominal_Donasi" id="inputNominal" value="Tidak ada (Hanya pesan)">
+
+            <div class="form-group">
+                <label for="nama">Nama <span>BOLEH KOSONG</span></label>
+                <input type="text" id="nama" name="Nama" class="form-control" placeholder="Mr. Vortex Verse">
+            </div>
+
+            <div class="form-group">
+                <label for="pesan">Pesan Support</label>
+                <textarea id="pesan" name="Pesan" class="form-control" rows="5" maxlength="1000" placeholder="Tulis Pesan Support, Doa, atau Semangat Untuk Kami Disini!" required oninput="hitungKarakter()"></textarea>
+                <div class="char-count"><span id="charCount">0</span> / 1000</div>
+            </div>
+
+            <button type="submit" class="btn-submit">Kirim Pesan & Support</button>
+        </form>
+    </div>
+
+    <script>
+        // Fungsi memilih nominal
+        function pilihNominal(btn, nominal) {
+            let buttons = document.querySelectorAll('.btn-nominal');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            let wrapperLainnya = document.getElementById('wrapperLainnya');
+            let inputNominal = document.getElementById('inputNominal');
+            let qrisArea = document.getElementById('qrisArea');
+
+            if (nominal === 'Lainnya') {
+                wrapperLainnya.classList.add('active');
+                inputNominal.value = 'Lainnya (Belum diisi)';
+                qrisArea.classList.add('active');
+                document.getElementById('nominalLain').focus();
+            } else {
+                wrapperLainnya.classList.remove('active');
+                inputNominal.value = nominal;
+                qrisArea.classList.add('active');
+            }
+        }
+
+        // Fungsi update nilai nominal manual dari input teks
+        function updateNominalLain() {
+            let val = document.getElementById('nominalLain').value;
+            document.getElementById('inputNominal').value = val ? val : 'Lainnya (Belum diisi)';
+        }
+
+        // Fungsi hitung karakter
+        function hitungKarakter() {
+            let textarea = document.getElementById('pesan');
+            let count = document.getElementById('charCount');
+            count.innerText = textarea.value.length;
+        }
+
+        // Fungsi Download QRIS Beneran
+        async function downloadQRIS() {
+            const imageUrl = 'https://clooud.my.id/uploder/uploads/SbbsCX.jpg';
+            const btn = document.querySelector('.btn-download');
+            const originalText = btn.innerText;
+            
+            try {
+                btn.innerText = '⏳ Mendownload...';
+                // Ambil gambar sebagai blob
+                const response = await fetch(imageUrl);
+                const blob = await response.blob();
+                
+                // Buat URL objek sementara
+                const url = window.URL.createObjectURL(blob);
+                
+                // Buat elemen <a> tersembunyi untuk memicu download
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'QRIS_Vortex.jpg'; // Nama file saat didownload
+                document.body.appendChild(a);
+                a.click();
+                
+                // Bersihkan
+                a.remove();
+                window.URL.revokeObjectURL(url);
+                
+                btn.innerText = 'Berhasil Download';
+                setTimeout(() => { btn.innerText = originalText; }, 2000);
+            } catch (error) {
+                console.error('Download gagal:', error);
+                btn.innerText = '❌ Gagal Download';
+                setTimeout(() => { btn.innerText = originalText; }, 2000);
+                // Fallback jika gagal (buka di tab baru)
+                window.open(imageUrl, '_blank');
+            }
+        }
+    </script>
+
+</body>
+</html>
